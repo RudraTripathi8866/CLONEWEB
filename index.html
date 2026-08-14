@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFLIX — Stories That Stay With You</title>
+  <meta name="description" content="SAFLIX is a modern, premium streaming web platform featuring original movies, TV series, blockbusters, and trending stories in 4K Ultra HD.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ambient Glow Lighting ORBs -->
+  <div class="ambient-glow-wrapper">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="saflix-header" id="saflixHeader">
+    <div class="brand-container">
+      <a href="index.html" class="saflix-logo">
+        <svg class="saflix-logo-icon" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00E5FF"/>
+              <stop offset="50%" stop-color="#0088FF"/>
+              <stop offset="100%" stop-color="#8B5CF6"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" rx="22" fill="#07090E"/>
+          <path d="M 28 30 L 52 30 C 62 30, 68 36, 68 44 C 68 52, 60 56, 48 56 L 36 56 L 68 80 M 28 30 L 28 80" 
+                fill="none" stroke="url(#logoGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <polygon points="56,45 68,52 56,59" fill="#00E5FF"/>
+        </svg>
+        <span class="logo-sa">SA</span><span class="logo-flix">FLIX</span>
+      </a>
+      <span class="brand-tagline">Stories That Stay With You.</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#" class="nav-link active" data-nav="all">Home</a></li>
+      <li><a href="#" class="nav-link" data-nav="movies">Movies</a></li>
+      <li><a href="#" class="nav-link" data-nav="tv">TV Shows</a></li>
+      <li><a href="#" class="nav-link" data-nav="trending">Trending</a></li>
+      <li><a href="#" class="nav-link" data-nav="mylist">My List <span class="nav-badge" id="myListBadge">0</span></a></li>
+    </ul>
+
+    <div class="header-actions">
+      <!-- Live Search Box -->
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24">
+          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+        <input type="text" id="searchInput" class="search-input-box" placeholder="Search titles, genres..." aria-label="Search movies">
+        <kbd class="search-kbd">Ctrl K</kbd>
+        <button id="searchClearBtn" class="search-clear-btn" aria-label="Clear search">✕</button>
+      </div>
+
+      <!-- Quick Theme Accent Switcher -->
+      <button class="theme-toggle-btn" id="themeToggleBtn" title="Change Theme Accent">🎨</button>
+
+      <!-- Profile Avatar Pill -->
+      <div class="profile-pill" id="profilePill" title="Open Account & Settings">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="User Profile" class="profile-avatar">
+        <span class="profile-name">Alex Sterling</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         HERO SPOTLIGHT SECTION
+         ========================================================================== -->
+    <section class="hero-section" id="heroSection">
+      <img id="heroBackdrop" class="hero-backdrop" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80" alt="Spotlight Movie Backdrop">
+      <div class="hero-overlay"></div>
+      
+      <div class="hero-content">
+        <div class="hero-badge-row">
+          <span class="badge badge-brand">SAFLIX ORIGINAL</span>
+          <span class="badge badge-quality">4K ULTRA HD</span>
+          <span class="badge badge-rating" id="heroRating">★ 8.9</span>
+          <span class="badge badge-age">13+</span>
+        </div>
+
+        <h1 class="hero-title" id="heroTitle">Interstellar Odyssey</h1>
+
+        <div class="hero-meta">
+          <span id="heroYear">2024</span>
+          <span>•</span>
+          <span id="heroDuration">2h 49m</span>
+          <span>•</span>
+          <div id="heroGenres" style="display:inline-flex; gap:0.4rem;">
+            <span class="badge badge-age">Sci-Fi</span>
+            <span class="badge badge-age">Adventure</span>
+          </div>
+        </div>
+
+        <p class="hero-description" id="heroDescription">
+          When Earth becomes uninhabitable, a team of ex-NASA pilots and researchers embark on the most important mission in human history: traveling beyond our galaxy to find a new home for mankind.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="heroWatchBtn">
+            <span class="btn-icon">▶</span> Watch Now
+          </button>
+          <button class="btn btn-secondary" id="heroInfoBtn">
+            <span class="btn-icon">ⓘ</span> Details
+          </button>
+          <button class="btn btn-secondary" id="heroListBtn">
+            <span class="btn-icon">+</span> My List
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Spotlight Selector Thumbnails -->
+      <div class="hero-selector" id="heroSelector">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         CATEGORY FILTER TABS BAR
+         ========================================================================== -->
+    <div class="category-tabs-wrapper">
+      <div class="category-tabs" id="categoryTabs">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         DYNAMIC CONTENT ROWS & CAROUSELS
+         ========================================================================== -->
+    <div id="rowsContainer">
+      <!-- Category Rows Injected via JavaScript -->
+    </div>
+
+    <!-- ==========================================================================
+         SEARCH & FILTER GRID VIEW (Active when Searching)
+         ========================================================================== -->
+    <section class="content-section" id="searchGridContainer" style="display: none;">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-indicator"></div>
+          <h2 class="section-title" id="searchResultsTitle">Search Results</h2>
+        </div>
+      </div>
+      <div class="cards-grid" id="searchResultsGrid">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       MOVIE DETAILS MODAL
+       ========================================================================== -->
+  <div class="modal-backdrop" id="detailsModal" role="dialog" aria-modal="true">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="detailsModalClose" aria-label="Close modal">✕</button>
+      
+      <div class="modal-banner">
+        <img class="modal-banner-img" src="" alt="Movie Banner">
+        <div class="modal-banner-overlay"></div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Modal Navigation Tabs -->
+        <div class="modal-tabs" id="modalTabs">
+          <button class="modal-tab-btn active" data-modaltab="overview">Overview</button>
+          <button class="modal-tab-btn" data-modaltab="cast">Cast & Crew</button>
+          <button class="modal-tab-btn" data-modaltab="trailer">Trailer Teaser</button>
+          <button class="modal-tab-btn" data-modaltab="similar">Similar Titles</button>
+        </div>
+
+        <div class="modal-header-content">
+          <img class="modal-poster" src="" alt="Movie Poster">
+          <div class="modal-meta-info">
+            <h2 class="modal-title">Movie Title</h2>
+            <div class="modal-pills-row">
+              <!-- Injected via JS -->
+            </div>
+            
+            <!-- User Star Rating Widget -->
+            <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.8rem;">
+              <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Your Rating:</span>
+              <div class="star-rating-widget" id="userStarRating">
+                <span class="star-btn" data-star="1">★</span>
+                <span class="star-btn" data-star="2">★</span>
+                <span class="star-btn" data-star="3">★</span>
+                <span class="star-btn" data-star="4">★</span>
+                <span class="star-btn" data-star="5">★</span>
+              </div>
+              <span id="ratingStatusText" style="font-size:0.8rem; color:var(--brand-gold); font-weight:700;"></span>
+            </div>
+
+            <p class="modal-synopsis">Movie description text...</p>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1rem;">
+              <button class="btn btn-primary" id="modalWatchBtn">▶ Watch Movie</button>
+              <button class="btn btn-secondary" id="modalListBtn">+ Add to My List</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 1: Overview Credits -->
+        <div class="modal-tab-section" id="tabSectionOverview">
+          <div class="modal-credits">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Cast Grid -->
+        <div class="modal-tab-section" id="tabSectionCast" style="display:none;">
+          <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Main Cast & Directors</h4>
+          <div class="cast-grid" id="modalCastGrid">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Trailer Preview Player -->
+        <div class="modal-tab-section" id="tabSectionTrailer" style="display:none;">
+          <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Official Teaser Trailer</h4>
+          <div class="trailer-preview-box">
+            <video id="modalTrailerVideo" controls playsinline></video>
+          </div>
+        </div>
+
+        <!-- Tab 4: Similar Titles -->
+        <div class="modal-tab-section" id="tabSectionSimilar">
+          <h3 class="similar-movies-title">Similar Movies & TV Shows</h3>
+          <div class="cards-row" id="modalSimilarRow">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       CUSTOM VIDEO PLAYER MODAL
+       ========================================================================== -->
+  <div class="player-backdrop" id="playerModal">
+    <div class="video-container">
+      <video id="mainVideo" class="main-video-element" playsinline></video>
+
+      <!-- Gesture Seek Ripple Overlays -->
+      <div class="seek-ripple left" id="seekRippleLeft">
+        <span style="font-size:1.5rem">↺</span>
+        <span>-10s</span>
+      </div>
+      <div class="seek-ripple right" id="seekRippleRight">
+        <span style="font-size:1.5rem">↻</span>
+        <span>+10s</span>
+      </div>
+
+      <!-- Player Controls Overlay -->
+      <div class="player-controls-overlay" id="playerControlsOverlay">
+        <div class="player-top-bar">
+          <div class="player-title-info">
+            <button class="player-close-btn" id="playerCloseBtn" title="Back to SAFLIX">←</button>
+            <span class="player-movie-title" id="playerMovieTitle">Movie Title</span>
+          </div>
+          <span class="badge badge-brand">SAFLIX PLAYER</span>
+        </div>
+
+        <button class="player-center-play" id="centerPlayBtn" title="Play">▶</button>
+
+        <div class="player-bottom-controls">
+          <!-- Scrubber Timeline with Hover Tooltip -->
+          <div class="scrubber-container" id="scrubberContainer">
+            <div class="scrubber-progress" id="scrubberProgress"></div>
+            <div class="scrubber-tooltip" id="scrubberTooltip">0:00</div>
+          </div>
+
+          <div class="controls-row">
+            <div class="controls-left">
+              <button class="ctrl-btn" id="playPauseBtn" title="Play/Pause (Space)">⏸</button>
+              <button class="ctrl-btn" id="rewindBtn" title="Rewind 10s (←)">↺10</button>
+              <button class="ctrl-btn" id="forwardBtn" title="Forward 10s (→)">↻10</button>
+              <div class="volume-container">
+                <button class="ctrl-btn" id="volumeBtn" title="Mute/Unmute (M)">🔊</button>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05" value="1">
+              </div>
+              <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+            </div>
+
+            <div class="controls-right">
+              <select class="speed-select" id="speedSelect" title="Playback Speed">
+                <option value="0.5">0.5x</option>
+                <option value="1.0" selected>1.0x (Normal)</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2.0">2.0x</option>
+              </select>
+              <button class="ctrl-btn" id="pipBtn" title="Picture-in-Picture">📺</button>
+              <button class="ctrl-btn" id="fullscreenBtn" title="Toggle Fullscreen (F)">⛶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       USER PROFILE & SETTINGS MODAL
+       ========================================================================== -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-container profile-modal-container">
+      <button class="modal-close-btn" id="profileModalClose">✕</button>
+
+      <div class="profile-header">
+        <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem;">SAFLIX Account</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Manage your profile, theme accent & preferences</p>
+
+        <h4 style="font-size: 0.85rem; color: var(--text-dim); text-transform: uppercase; margin-top: 1.25rem;">Choose Accent Theme</h4>
+        <div class="theme-picker-grid" id="themePickerGrid">
+          <div class="theme-swatch swatch-cyan active" data-theme="cyan" title="Cyber Cyan"></div>
+          <div class="theme-swatch swatch-violet" data-theme="violet" title="Electric Violet"></div>
+          <div class="theme-swatch swatch-gold" data-theme="gold" title="Sunset Gold"></div>
+          <div class="theme-swatch swatch-crimson" data-theme="crimson" title="Crimson Rush"></div>
+        </div>
+
+        <h4 style="font-size: 0.85rem; color: var(--text-dim); text-transform: uppercase; margin-top: 1.25rem;">Choose Avatar</h4>
+        <div class="avatar-selector">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" class="avatar-opt selected" alt="Avatar 1">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" class="avatar-opt" alt="Avatar 2">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" class="avatar-opt" alt="Avatar 3">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" class="avatar-opt" alt="Avatar 4">
+        </div>
+      </div>
+
+      <div class="profile-stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="statSavedCount">0</div>
+          <div class="stat-label">Saved Titles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="statHistoryCount">0</div>
+          <div class="stat-label">Watched</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="statFavGenre">Sci-Fi</div>
+          <div class="stat-label">Top Genre</div>
+        </div>
+      </div>
+
+      <div style="padding: 0 2rem 2rem; text-align: center;">
+        <button class="btn btn-secondary" id="clearStorageBtn" style="width: 100%; border-color: rgba(255,0,85,0.4); color: var(--brand-crimson);">
+          🗑 Clear My Saved List & History
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       TOAST CONTAINER
+       ========================================================================== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ==========================================================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ========================================================================== -->
+  <nav class="mobile-bottom-nav">
+    <ul class="mobile-nav-items">
+      <li>
+        <button class="mobile-nav-btn active" data-mobilenav="all">
+          <span class="mobile-nav-icon">🏠</span>
+          <span>Home</span>
+        </button>
+      </li>
+      <li>
+        <button class="mobile-nav-btn" data-mobilenav="search">
+          <span class="mobile-nav-icon">🔍</span>
+          <span>Search</span>
+        </button>
+      </li>
+      <li>
+        <button class="mobile-nav-btn" data-mobilenav="mylist">
+          <span class="mobile-nav-icon">⭐</span>
+          <span>My List</span>
+        </button>
+      </li>
+      <li>
+        <button class="mobile-nav-btn" data-mobilenav="trending">
+          <span class="mobile-nav-icon">🔥</span>
+          <span>Trending</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="saflix-footer">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>SAFLIX</h4>
+        <p style="font-size: 0.88rem; line-height: 1.6; color: var(--text-dim); margin-bottom: 1rem;">
+          Stories That Stay With You. Premier digital entertainment platform for original blockbusters, TV series, and independent cinema.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#" data-nav="all">Home</a></li>
+          <li><a href="#" data-nav="movies">Movies</a></li>
+          <li><a href="#" data-nav="tv">TV Shows</a></li>
+          <li><a href="#" data-nav="trending">Trending Now</a></li>
+          <li><a href="#" data-nav="mylist">My List</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Supported Features</h4>
+        <ul>
+          <li><a href="#">4K Ultra HD & HDR</a></li>
+          <li><a href="#">Surround Audio</a></li>
+          <li><a href="#">Offline Download Demo</a></li>
+          <li><a href="#">Multi-Device Streaming</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal & Privacy</h4>
+        <ul>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cookie Preferences</a></li>
+          <li><a href="#">Help Center</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 SAFLIX Entertainment Inc. All rights reserved.</span>
+      <span>Designed with Excellence for SAFLIX Platform</span>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/moviesData.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
